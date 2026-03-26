@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universo de Amor: Juan & Camila</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Quicksand:wght@300;500&family=Dancing+Script:wght@700&display=swap');
+
+        :root {
+            --deep-space: #05010a;
+            --nebula-purple: #2d0a4e;
+            --passion-red: #8b0000;
+            --starlight: #fff5e6;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--deep-space);
+            color: var(--starlight);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        /* Fondo de Estrellas Dinámico */
+        #cosmos {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, var(--nebula-purple) 0%, var(--deep-space) 100%);
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Navegación Estelar */
+        nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+            background: rgba(0,0,0,0.6);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--starlight);
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+
+        nav button.active { opacity: 1; color: #ff4d4d; }
+
+        /* Estructura de Páginas (Secciones) */
+        section {
+            width: 100vw;
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        section.active { display: flex; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- PÁGINA 1: EL DESPERTAR --- */
+        .orb-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .crystal-orb {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle at 30% 30%, #ff4d4d, #4b0000);
+            border-radius: 50%;
+            box-shadow: 0 0 50px rgba(255, 77, 77, 0.4), inset -10px -10px 30px rgba(0,0,0,0.8);
+            cursor: pointer;
+            position: relative;
+            z-index: 5;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .crystal-orb:active { transform: scale(0.9); }
+
+        .orb-label {
+            margin-top: 30px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+            font-size: 1.2rem;
+            color: #ff9999;
+            text-shadow: 0 0 10px rgba(255, 153, 153, 0.5);
+        }
+
+        .initials-orbit {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px dashed rgba(255,255,255,0.2);
+            border-radius: 50%;
+            animation: spin 10s linear infinite;
+        }
+
+        .initials-text {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--deep-space);
+            padding: 0 10px;
+            font-family: 'Cinzel', serif;
+            color: var(--starlight);
+        }
+
+        @keyframes spin { from { rotate: 0deg; } to { rotate: 360deg; } }
+
+        /* --- PÁGINA 2: NUESTRA HISTORIA --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 450px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .glass-card h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff4d4d;
+            margin-bottom: 20px;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .memory-item {
+            background: rgba(255,255,255,0.03);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* --- PÁGINA 3: EL COMPROMISO --- */
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: #ff4d4d;
+            font-weight: 500;
+        }
+
+        .reconcile-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: #ff4d4d;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 77, 0.3);
+            transition: 0.3s;
+        }
+
+        .reconcile-btn:hover { background: #cc0000; transform: scale(1.05); }
+
+        /* --- PÁGINA 4: EL SÍ --- */
+        .final-question {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            color: #ff4d4d;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-choice {
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: 2px solid #ff4d4d;
+            background: none;
+            color: white;
+            font-family: 'Cinzel', serif;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-choice.yes { background: #ff4d4d; }
+
+        /* Media Queries */
+        @media (max-width: 480px) {
+            .glass-card { width: 90%; }
+            .final-question { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cosmos"></div>
+
+    <nav>
+        <button onclick="showPage('p1')" id="nav-p1" class="active">INICIO</button>
+        <button onclick="showPage('p2')" id="nav-p2">HISTORIA</button>
+        <button onclick="showPage('p3')" id="nav-p3">CARTA</button>
+        <button onclick="showPage('p4')" id="nav-p4">EL SÍ</button>
+    </nav>
+
+    <section id="p1" class="active">
+        <div class="orb-container">
+            <div class="initials-orbit">
+                <span class="initials-text">J & C</span>
+            </div>
+            <div class="crystal-orb" onclick="showPage('p2')"></div>
+        </div>
+        <h2 class="orb-label">Camila, toca mi corazón</h2>
+        <p style="margin-top:15px; opacity:0.6">Nuestra aventura comienza aquí...</p>
+    </section>
+
+    <section id="p2">
+        <div class="glass-card">
+            <h3>Lo que somos...</h3>
+            <p>Por cada kilómetro que nos separa, hay un motivo más para amarte. Nuestra historia no se escribe con presencia física, sino con la fuerza de nuestras almas conectadas.</p>
+            <div class="memory-grid">
+                <div class="memory-item">✨ Nuestras llamadas eternas</div>
+                <div class="memory-item">❤️ La promesa del reencuentro</div>
+                <div class="memory-item">🌙 El mismo cielo nos cuida</div>
+                <div class="memory-item">🔥 Un amor que no sabe de distancias</div>
+            </div>
+            <button class="reconcile-btn" onclick="showPage('p3')">Continuar el viaje</button>
+        </div>
+    </section>
+
+    <section id="p3">
+        <div class="glass-card">
+            <h3>Para Mí Camila</h3>
+            <div class="letter-content">
+                <p>Te escribo esto porque no necesito una fecha especial para recordarte que eres lo más importante de mi vida. Sé que la distancia a veces pesa, pero no hay un solo kilómetro que pueda enfriar lo que siento por ti. <span class="highlight">Eres mi paz</span> en medio del caos y la luz que me ilumina, incluso desde lejos. Perdóname si alguna vez las palabras fallaron; mi única verdad es que te elijo a ti cada día, en cada mensaje y en cada sueño de nuestro reencuentro.</p>
+                <p>Gracias por ser mi motivo para sonreírle a la pantalla y por ser la<span class="highlight"> dueña de mi corazón.</span> Mi futuro solo tiene sentido si estás tú en él.</p>
+            </div>
+            <button class="reconcile-btn" onclick="showPage('p4')">Te Amo</button>
+        </div>
+    </section>
+
+    <section id="p4">
+        <h2 class="final-question">Camila, <br>¿Quieres ser mi novia?</h2>
+        <div class="btn-group">
+            <button class="btn-choice yes" onclick="celebrate()">¡SÍ, ACEPTO!</button>
+            <button class="btn-choice" id="no-btn" onmouseover="moveNo()">Aún no</button>
+        </div>
+        <p id="response-msg" style="margin-top:40px; font-family:'Dancing Script'; font-size:1.5rem; color:#ff9999; display:none;">
+            ¡Me haces el hombre más feliz del universo, Camila! Te amo mucho. ❤️
+        </p>
+    </section>
+
+    <script>
+        // Crear estrellas de fondo
+        const cosmos = document.getElementById('cosmos');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 3;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            cosmos.appendChild(star);
+        }
+
+        // Navegación entre páginas
+        function showPage(pageId) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('nav-' + pageId).classList.add('active');
+        }
+
+        // Botón "No" juguetón
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // Celebración final
+        function celebrate() {
+            document.getElementById('response-msg').style.display = 'block';
+            document.querySelector('.btn-group').style.display = 'none';
+            
+            // Lluvia de corazones
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    heart.style.transition = '4s linear';
+                    heart.style.zIndex = '1000';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.style.transform = `translateY(-120vh) rotate(${Math.random() * 360}deg)`;
+                        heart.style.opacity = '0';
+                    }, 100);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
